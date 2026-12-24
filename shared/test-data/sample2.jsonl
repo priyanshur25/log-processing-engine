@@ -1,0 +1,10 @@
+{"timestamp":"2026-12-01T11:00:00","service":"api","status":200,"latency":100}
+{"timestamp":"2026-12-01T11:00:01","service":"api","status":200,"latency":150}
+{"timestamp":"2026-12-01T11:00:02","service":"api","status":500,"latency":2000}
+{"timestamp":"2026-12-01T11:00:03","service":"database","status":200,"latency":400}
+{"timestamp":"2026-12-01T11:00:04","service":"database","status":500,"latency":1200}
+{"timestamp":"2026-12-01T11:00:05","service":"cache","status":200,"latency":10}
+{"timestamp":"2026-12-01T11:00:06","service":"cache","status":200,"latency":20}
+{"timestamp":"2026-12-01T11:00:07","service":"api","status":200,"latency":120}
+{"timestamp":"2026-12-01T11:00:08","service":"database","status":200,"latency":350}
+{"timestamp":"2026-12-01T11:00:09","service":"cache","status":503,"latency":5000}

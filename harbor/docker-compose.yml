@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  harbor-web:
+    image: goharbor/harbor-web:latest
+    container_name: harbor-web
+    ports:
+      - "8080:8080"
+    environment:
+      - HARBOR_HOST=http://localhost:8080
+    volumes:
+      - harbor-data:/data
+    depends_on:
+      - harbor-db
+      - harbor-redis
+
+  harbor-db:
+    image: goharbor/harbor-db:latest
+    container_name: harbor-db
+    environment:
+      - POSTGRES_USER=harbor
+      - POSTGRES_PASSWORD=Harbor12345
+      - POSTGRES_DB=registry
+    volumes:
+      - harbor-db:/var/lib/postgresql/data
+
+  harbor-redis:
+    image: goharbor/harbor-redis:latest
+    container_name: harbor-redis
+    volumes:
+      - harbor-redis:/data
+
+volumes:
+  harbor-data:
+  harbor-db:
+  harbor-redis:
