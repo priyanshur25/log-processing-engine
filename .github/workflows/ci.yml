@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install C++ toolchain
+        run: sudo apt-get update && sudo apt-get install -y g++ make
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build C++ engine
+        run: |
+          SDK=$(dirname $(dirname $(which g++)))/..  # placeholder
+          g++ -std=c++17 -O2 -o cpp/bin/log_engine cpp/src/main.cpp cpp/src/engine.cpp -I cpp/include -pthread
+
+      - name: Build Rust engine
+        run: cargo build --release --manifest-path rust/Cargo.toml
+
+      - name: Run cross-language equivalence tests
+        run: bash run_tests.sh
